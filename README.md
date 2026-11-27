@@ -197,9 +197,14 @@ Keunggulan metode ini:
 
 ## 🤖 Panduan Integrasi untuk AI Agent & External Skills
 
-Skill ini dirancang agar dapat dipanggil secara otonom oleh AI Agent lain (misal Orchestrator, Social Media Publisher, Content Automation Agent):
+Skill ini dirancang agar dapat dipanggil secara otonom oleh AI Agent lain (misal Orchestrator, Social Media Publisher, Content Automation Agent, atau skill riset tren upstream seperti `ad-researcher` / `creative-strategist`).
 
-### 1. Parameter Input Standar
+Spesifikasi kontrak data lengkap dapat dilihat di [docs/creative-brief-contract.md](docs/creative-brief-contract.md).
+
+### 1. Kontrak Handoff Skill Riset ➔ Screenwriter
+Jika proyek memiliki skill riset independen berbasis data TikTok (`content-scrapper`), skill riset menghasilkan file `creative-brief.md` atau `creative-brief.json` di root proyek. `screenwriter` akan otomatis mengonsumsi brief tersebut, membypass Tahap 0, dan langsung memetakan karakter, latar, dan hook tervalidasi ke naskah dan sheet aset visual 6-panel.
+
+### 2. Parameter Input Standar
 Ketika memanggil skill via Agent atau script:
 ```json
 {
@@ -212,7 +217,7 @@ Ketika memanggil skill via Agent atau script:
 }
 ```
 
-### 2. Struktur Deliverable Proyek
+### 3. Struktur Deliverable Proyek
 Setiap proyek menghasilkan artefak lokal di direktori kerja:
 ```text
 VideoDirector/
