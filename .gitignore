@@ -1,0 +1,32 @@
+# Environment & Credentials
+.env
+.env.*
+*.env
+credentials.json
+token.json
+session.json
+
+# Operating System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+env/
+venv/
+
+# Node / JS
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary files & logs
+*.log
+*.tmp
+*.temp
